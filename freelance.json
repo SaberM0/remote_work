@@ -1,0 +1,604 @@
+{
+  "name": "freelance",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1lZ7ZmvCppzd_ZtW_POiLU1seCsmbiVdDnmRH8JYIXbs",
+          "mode": "list",
+          "cachedResultName": "Remote_work",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lZ7ZmvCppzd_ZtW_POiLU1seCsmbiVdDnmRH8JYIXbs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Feuille 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lZ7ZmvCppzd_ZtW_POiLU1seCsmbiVdDnmRH8JYIXbs/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "company_name": "={{ $json.company_name || '' }}",
+            "job_title": "={{ $json.job_title || '' }}",
+            "job_url": "={{ $json.job_url || '' }}",
+            "apply_url": "={{ $json.apply_url || '' }}",
+            "tags": "={{ $json.tags || '' }}",
+            "follow_up": "pending"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "company_name",
+              "displayName": "company_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "job_title",
+              "displayName": "job_title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "job_url",
+              "displayName": "job_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "apply_url",
+              "displayName": "apply_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "tags",
+              "displayName": "tags",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "follow_up",
+              "displayName": "follow_up",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2432,
+        80
+      ],
+      "id": "019502cc-e625-4932-9142-8e18b5ac76a6",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "luKK7237CjQi7uvI",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "458a7f2e-62ea-405f-8e23-4013d37dc7a9",
+              "leftValue": "={{ $json.apply_url }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        1424,
+        112
+      ],
+      "id": "620ab292-92fe-45ed-b29c-98e3dfcb29ff",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: { fetch_all: true } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -96,
+        160
+      ],
+      "id": "5c45449e-c5bf-4f9d-82be-3d8ab2695fc8",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        128,
+        160
+      ],
+      "id": "4654e408-bb98-4ee4-a0b1-a921ae368cad",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1lZ7ZmvCppzd_ZtW_POiLU1seCsmbiVdDnmRH8JYIXbs",
+          "mode": "list",
+          "cachedResultName": "Remote_work",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lZ7ZmvCppzd_ZtW_POiLU1seCsmbiVdDnmRH8JYIXbs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Feuille 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lZ7ZmvCppzd_ZtW_POiLU1seCsmbiVdDnmRH8JYIXbs/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": []
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1680,
+        112
+      ],
+      "id": "1ffd089f-d604-491c-a567-190d04728721",
+      "name": "Get row(s) in sheet",
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "luKK7237CjQi7uvI",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const newJobs = $('Filter').all();\nconst existingUrls = $input.all().map(row => row.json.job_url).filter(url => url);\nconst uniqueJobs = newJobs.filter(job => {\n  if (!job.json.job_url) return false;\n  return !existingUrls.includes(job.json.job_url);\n});\nreturn uniqueJobs;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1920,
+        112
+      ],
+      "id": "9addb81d-bf08-4fee-93a4-43d433393d26",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "amount": 30
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2496,
+        512
+      ],
+      "id": "51e335a3-6ad1-4f03-ac49-2c57d42b92e0",
+      "name": "Wait",
+      "webhookId": "c9661d10-664a-4cdc-ac54-bdf5b82ebaff"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -320,
+        160
+      ],
+      "id": "efe9c989-aaa5-4a80-9f0d-a6eaa2a931c3",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "39b6e6b5-d223-4bd8-8851-ce31c097799d",
+              "leftValue": "={{ $json.apply_url }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2160,
+        112
+      ],
+      "id": "871f31ba-8a36-45b3-9f9f-685b34ada95d",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "url": "https://remoteok.com/api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "Mozilla/5.0"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        -32
+      ],
+      "id": "fa013673-cf42-434f-8e7b-dfc795851292",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Normalize data from RemoteOK and Crawl4AI\nreturn $input.all().map(item => {\n  const data = item.json;\n  let normalized = {};\n\n  // 1. Check if it's RemoteOK data\n  if (data.position && data.company) {\n    normalized = {\n      company_name: data.company,\n      job_title: data.position,\n      job_url: data.url,\n      apply_url: data.apply_url || data.url,\n      tags: data.tags ? data.tags.join(', ') : ''\n    };\n  } \n  // 2. Check if it's Crawl4AI data\n  else if (data.results && data.results.length > 0) {\n    // Crawl4AI returns the LinkedIn page. We use a basic fallback for now.\n    normalized = {\n      company_name: 'LinkedIn Job (Check Link)',\n      job_title: 'Full Stack Developer',\n      job_url: 'https://www.linkedin.com/jobs/search?keywords=Full%20Stack%20Developer&location=Remote',\n      apply_url: 'https://www.linkedin.com/jobs/search?keywords=Full%20Stack%20Developer&location=Remote',\n      tags: 'LinkedIn Scraped'\n    };\n  } else {\n    // If it's neither, skip it\n    return null; \n  }\n\n  return { json: normalized };\n}).filter(item => item !== null);"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        992,
+        112
+      ],
+      "id": "de4ec4b7-8e4d-4cf8-9f97-447249043872",
+      "name": "Code in JavaScript2"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b9519469-275d-4c26-ad08-8e91b32bc297",
+              "name": "company_name",
+              "value": "={{ $json.company_name }}",
+              "type": "string"
+            },
+            {
+              "id": "c0881daa-5279-4c02-aa00-a1a0225b3a09",
+              "name": "job_title",
+              "value": "={{ $json.job_title }}",
+              "type": "string"
+            },
+            {
+              "id": "56daaed0-c647-4d0b-acea-e97dc24a936f",
+              "name": "job_url",
+              "value": "={{ $json.job_url }}",
+              "type": "string"
+            },
+            {
+              "id": "49d0561c-d35f-4ac4-b2a7-357d25718708",
+              "name": "apply_url",
+              "value": "={{ $json.apply_url }}",
+              "type": "string"
+            },
+            {
+              "id": "7106ee5c-28b5-44fa-99f8-2561d0f96e6f",
+              "name": "tags",
+              "value": "={{ $json.tags }}",
+              "type": "string"
+            },
+            {
+              "id": "5ecc7c2b-b2b3-4a6b-b22f-a59276f7272a",
+              "name": "status",
+              "value": "Pending",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1248,
+        112
+      ],
+      "id": "a6b4082f-f152-4c71-81bd-6268bc0b4695",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:11236/crawl",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"urls\": [\n    \"https://www.linkedin.com/jobs/search?keywords=Full%20Stack%20Developer&location=Remote\"\n  ],\n  \"browser_config\": {\n    \"type\": \"BrowserConfig\",\n    \"params\": {\n      \"headless\": true,\n      \"viewport\": {\n        \"type\": \"dict\",\n        \"value\": {\n          \"width\": 1200,\n          \"height\": 800\n        }\n      }\n    }\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        400
+      ],
+      "id": "fb3b33df-06bb-4bba-9ecb-0e248d10b219",
+      "name": "HTTP Request1",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "4JSCqmygYvWNHXSA",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        688,
+        112
+      ],
+      "id": "6cdc40e8-1fa2-4cc4-a47d-d0f8ae7461ff",
+      "name": "Merge"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript2": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "daf10240-05d2-45fd-ad1f-9988400fe911",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5a36daccc07a2f0a680ca4ad7dfa30b432f95e4771ec9c0e5903860b5a79bcaf"
+  },
+  "nodeGroups": [],
+  "id": "dxVz34rNXVC1c0qT",
+  "tags": []
+}
